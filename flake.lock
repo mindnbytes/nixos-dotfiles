@@ -69,10 +69,10 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796272231,
-        "narHash": "sha256-01VKEtXs3VNi4szYFp/1DvDb48JZnLiK8AQFykMY9LI=",
+        "lastModified": 1796312283,
+        "narHash": "sha256-7DppYLGjfmtTdCKMYWYvCfrLKjPCt6ZWnVS9AHM6LpQ=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.0-preview.2.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.0-preview.3.tar.gz"
       },
       "original": {
         "type": "tarball",
