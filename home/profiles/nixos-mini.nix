@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
@@ -12,10 +12,17 @@ in
   fonts.fontconfig.enable = false;
 
   imports = [
+    inputs.rex.homeManagerModules.default
     ../common.nix
     ../packages.nix
     ../dotfiles.nix
   ];
   # profile specific
   home.file.".ssh/config".source = link "${dotfiles}/ssh/nixos-mini/config";
+
+  programs.rex = {
+    enable = true;
+    # SSH configuration is managed separately; the host supplies the guard.
+    sshGuard = false;
+  };
 }

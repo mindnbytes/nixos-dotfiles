@@ -25,6 +25,11 @@ Host mini
   IdentityFile ~/.ssh/id_ed25519_nixos_mini
   IdentitiesOnly yes
 
+Host nixos-btw.taila99cee.ts.net
+  User alex
+  IdentityFile ~/.ssh/id_ed25519_nixos_mini
+  IdentitiesOnly yes
+
 Host dev.local
   HostName dev.local
   User alex

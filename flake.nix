@@ -34,12 +34,13 @@
         in
         nixpkgs.lib.nixosSystem {
           system = system;
-          specialArgs.pkgsUnstable = mkPkgs inputs.nixpkgs-unstable system;
+          specialArgs = {
+            inherit inputs;
+            pkgsUnstable = mkPkgs inputs.nixpkgs-unstable system;
+          };
 
           modules = [
             ./hosts/nixos-btw/configuration.nix
-            inputs.rex.nixosModules.default
-
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;

@@ -29,6 +29,7 @@
 
   users.users.alex = {
     isNormalUser = true;
+    linger = true;
     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
     shell = pkgs.fish;
     openssh.authorizedKeys.keys = [
