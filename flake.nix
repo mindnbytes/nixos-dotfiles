@@ -10,12 +10,25 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    home-manager-unstable = {
+      url = "github:nix-community/home-manager/master";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
     inputs@{
       nixpkgs,
+      nixpkgs-unstable,
       home-manager,
+      home-manager-unstable,
+      nixos-wsl,
       ...
     }:
     let
@@ -53,6 +66,36 @@
               };
 
               home-manager.users.alex = import ./home/profiles/nixos-mini.nix;
+            }
+          ];
+        };
+
+      nixosConfigurations.nixos-wsl =
+        let
+          system = "x86_64-linux";
+        in
+        nixpkgs-unstable.lib.nixosSystem {
+          system = system;
+          specialArgs = {
+            inherit inputs;
+            pkgsUnstable = mkPkgs nixpkgs-unstable system;
+          };
+
+          modules = [
+            nixos-wsl.nixosModules.default
+            ./hosts/nixos-wsl/configuration.nix
+            home-manager-unstable.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "backup";
+
+              home-manager.extraSpecialArgs = {
+                inherit inputs;
+                pkgsUnstable = mkPkgs nixpkgs-unstable system;
+              };
+
+              home-manager.users.alex = import ./home/profiles/nixos-wsl.nix;
             }
           ];
         };

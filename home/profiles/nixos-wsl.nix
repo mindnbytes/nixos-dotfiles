@@ -1,0 +1,41 @@
+{ inputs, pkgsUnstable, ... }:
+
+{
+  home.username = "alex";
+  home.homeDirectory = "/home/alex";
+
+  # Match the pinned nixpkgs-unstable/Home Manager release. This is a new
+  # target, so there is no older state to preserve.
+  home.stateVersion = "27.05";
+
+  imports = [
+    inputs.rex.homeManagerModules.default
+    ../packages.nix
+    ../programs/fish.nix
+  ];
+
+  # Lean shared packages plus the WSL-specific CLI. Helix and the laptop
+  # profiles are intentionally not imported here.
+  home.packages = [
+    pkgsUnstable.opencode
+  ];
+
+  programs.ssh = {
+    enable = true;
+    # Only the Rex guard is needed here. Do not depend on Home Manager's
+    # default Host * values, which are scheduled for removal.
+    enableDefaultConfig = false;
+  };
+
+  # On-demand personal Rex server: the first rex command starts it, and no
+  # long-running services.rex unit is enabled. NixOS sets linger for alex so
+  # SSH/Rex sessions survive disconnects.
+  programs.rex = {
+    enable = true;
+
+    # The official Home Manager module writes the SSH compatibility guard as
+    # the single Include in its managed ~/.ssh/config. No host-level Include
+    # is added, so the guard is not duplicated.
+    sshGuard = true;
+  };
+}
