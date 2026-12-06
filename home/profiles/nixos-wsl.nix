@@ -22,9 +22,21 @@
 
   programs.ssh = {
     enable = true;
-    # Only the Rex guard is needed here. Do not depend on Home Manager's
-    # default Host * values, which are scheduled for removal.
+    # Do not depend on Home Manager's default Host * values.
     enableDefaultConfig = false;
+    settings = {
+      "github.com" = {
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519_mindnbytes";
+        IdentitiesOnly = "yes";
+      };
+      "github-ad.com" = {
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519";
+        IdentitiesOnly = "yes";
+      };
+    };
   };
 
   # On-demand personal Rex server: the first rex command starts it, and no
@@ -33,9 +45,8 @@
   programs.rex = {
     enable = true;
 
-    # The official Home Manager module writes the SSH compatibility guard as
-    # the single Include in its managed ~/.ssh/config. No host-level Include
-    # is added, so the guard is not duplicated.
+    # The official Home Manager module adds the SSH compatibility guard to
+    # the managed ~/.ssh/config without a duplicate host-level Include.
     sshGuard = true;
   };
 }

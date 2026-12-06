@@ -30,10 +30,8 @@ state to preserve.
   imported.
 - The official Rex Home Manager module. The personal server is on demand: the
   first `rex` command starts it, and no `services.rex` systemd unit is enabled.
-- The Rex SSH compatibility guard through Home Manager's managed
-  `~/.ssh/config` only. No host-level `Include` duplicates it, and Home
-  Manager's default `Host *` values are disabled so the file contains only the
-  guard includes.
+- The Rex SSH compatibility guard and GitHub identity selection through Home
+  Manager's managed `~/.ssh/config`. Private keys are stored outside Git.
 - Tailscale as a NixOS service inside WSL. Enrollment is manual; no auth key is
   committed, and no Windows Tailscale client is configured.
 - OpenSSH inside WSL with password and keyboard-interactive authentication
