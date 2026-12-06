@@ -9,7 +9,7 @@
   home.sessionPath = [
     "${config.home.profileDirectory}/bin"
   ]
-  ++ lib.optionals pkgs.stdenv.isDarwin [
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     "/nix/var/nix/profiles/default/bin"
     "/opt/homebrew/bin"
     "/opt/homebrew/sbin"
@@ -21,13 +21,13 @@
 
     # Home Manager's Fish module currently enables this by default,
     # but macOS has no configured man package for building apropos caches.
-    generateCaches = pkgs.stdenv.isLinux;
+    generateCaches = pkgs.stdenv.hostPlatform.isLinux;
   };
 
   programs.fish = {
     enable = true;
 
-    shellInitLast = lib.optionalString pkgs.stdenv.isDarwin ''
+    shellInitLast = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
       # Home Manager's aggregate profile contains package-provided Fish
       # completions, but Fish on macOS does not discover these profile
       # directories automatically.
