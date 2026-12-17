@@ -14,6 +14,7 @@ in
     pkgs.wget
     pkgsUnstable.glab
     pkgsUnstable.glow
+    pkgsUnstable.tdf
 
     # Stable LLVM 22 toolchain
     llvm22.clang
