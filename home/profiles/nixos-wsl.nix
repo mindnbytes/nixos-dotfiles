@@ -20,6 +20,23 @@
     pkgsUnstable.opencode
   ];
 
+  # Linger starts the user manager before login. OpenCode owns the background
+  # server and reconnects OpenTunnel when enabled in its per-user settings.
+  systemd.user.services.opencode = {
+    Unit.Description = "OpenCode background service";
+
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgsUnstable.opencode}/bin/opencode service start";
+      ExecStop = "${pkgsUnstable.opencode}/bin/opencode service stop";
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+
+    Install.WantedBy = [ "default.target" ];
+  };
+
   programs.ssh = {
     enable = true;
     # Do not depend on Home Manager's default Host * values.

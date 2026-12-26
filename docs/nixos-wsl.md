@@ -224,6 +224,23 @@ The sleep process keeps WSL alive; systemd starts Tailscale and SSH. This was
 verified after a Windows reboot before interactive login. The task currently
 does not start or continue on battery power.
 
+Home Manager starts the shared OpenCode server through `opencode.service` in
+alex's systemd user manager. Linger starts the manager without a login.
+OpenCode reconnects OpenTunnel when remote access is enabled in its per-user
+settings. Pairing credentials and tunnel configuration stay outside Nix.
+
+```sh
+systemctl --user status opencode
+opencode service status
+journalctl --user -u opencode -b
+```
+
+The oneshot unit retries failed starts. `active (exited)` means the start
+command succeeded; systemd does not monitor the background server afterward.
+Check the server with `opencode service status` before opening a client, which
+can start it on demand. To recover a stopped server, run
+`systemctl --user restart opencode` once any active work has finished.
+
 ## Verification
 
 Evaluation only, without building:
